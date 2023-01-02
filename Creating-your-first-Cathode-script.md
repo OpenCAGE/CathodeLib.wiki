@@ -50,7 +50,7 @@ That's it! If you copy your Commands file into a level's "WORLD" folder, you sho
 
 ```
 //Create our Commands file to contain our scripts
-Commands commands = new Commands(commandsPath);
+Commands commands = new Commands("COMMANDS.PAK");
 
 //Create our first script (a "Composite") and give it a name
 Composite composite = commands.AddComposite(@"My Cool Script", true);
