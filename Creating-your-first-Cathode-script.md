@@ -48,12 +48,12 @@ That's it! If you copy your Commands file into a level's "WORLD" folder, you sho
 
 ### Lets see our script in its entirety:
 
-```
+```csharp
 //Create our Commands file to contain our scripts
 Commands commands = new Commands("COMMANDS.PAK");
 
 //Create our first script (a "Composite") and give it a name
-Composite composite = commands.AddComposite(@"My Cool Script", true);
+Composite composite = commands.AddComposite("My Cool Script", true);
 
 //Add a "Checkpoint" function to our script
 FunctionEntity checkpoint = composite.AddFunction(FunctionType.Checkpoint);
