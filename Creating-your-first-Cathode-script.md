@@ -8,7 +8,7 @@ CathodeLib makes it easy to develop custom scripts for Alien: Isolation in C#, b
     - Click "Browse" and search for "CathodeLib", then click "Install"
     - Navigate to your CS file, and at the top, add `using CATHODE.Scripting`
 
-2) Create your Commands file:
+2) Create (or load) your Commands file:
     - `Commands commands = new Commands("COMMANDS.PAK");`
 
 3) Create your first script (called a Composite):
