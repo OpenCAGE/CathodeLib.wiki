@@ -82,6 +82,6 @@ commands.Save();
 
 ---
 
-For easy testing going forward, you can use [OpenCAGE](https://github.com/MattFiler/OpenCAGE)'s "Launch Game" functionality, which allows you to load directly into a level, with support for custom levels outside of the ones that ship with the game.
+For easy testing going forward, you can use [OpenCAGE](https://github.com/MattFiler/OpenCAGE)'s "[Launch Game](https://github.com/MattFiler/OpenCAGE/wiki/Launch-Game)" functionality, which allows you to load directly into a level, with support for custom levels outside of the ones that ship with the game.
 
 You can also check out the [OpenCAGE Wiki](https://github.com/MattFiler/OpenCAGE/wiki/Cathode-Nodes) to view a list of entities and their parameters. Or an alternative, WIP list, [here](https://myfiles.mattfiler.co.uk/all_nodes_with_params.html). `EntityMethodInterface` (which is the base class for all entities) is documented [here](https://myfiles.mattfiler.co.uk/all_nodes_with_params3.html), which provides a more complete parameter list.
