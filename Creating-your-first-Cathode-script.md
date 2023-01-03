@@ -1,29 +1,33 @@
-CathodeLib makes it easy to develop custom scripts for Alien: Isolation in C#, by allowing simple access to the game's internal "Cathode scripting system".
+CathodeLib makes it easy to develop custom scripts for Alien: Isolation in C#, by allowing access to the game's internal "Cathode scripting system".
 
-### Making your first script is easy!
+## Getting started
 
-1) Include CathodeLib in your project:
-    - Create a new C# .NET Framework project in Visual Studio
-    - Right click on the project and select "Manage NuGet Packages"
-    - Click "Browse" and search for "CathodeLib", then click "Install"
-    - Navigate to your CS file, and at the top, add `using CATHODE.Scripting`
+Setting up a project with CathodeLib is simple:
+- Create a new C# .NET Framework project in Visual Studio (if you haven't already)
+- Right click on the project and select "Manage NuGet Packages"
+- Click "Browse" and search for "CathodeLib", then click "Install"
+- Navigate to your CS file, and at the top, add `using CATHODE.Scripting`
 
-2) Create (or load) your Commands file:
+## Making your first script
+
+Lets write some code! In this example, we'll create a brand new commands file, and a script within it to show an objective when our level has loaded.
+
+1) Create your Commands file:
     - `Commands commands = new Commands("COMMANDS.PAK");`
 
-3) Create your first script (called a Composite):
+2) Create your first script (called a Composite):
     - `Composite composite = commands.AddComposite("My Cool Script", true);`
         - The first parameter names the script "My Cool Script".
-        - The second parameter sets this script as the one we'll run first when we load our level.
+        - The second parameter sets this script as the one we'll run first when we load our level (the root).
 
-4) You can now add entities to your composite to perform logic in-game:
-    - For this example, we'll show an objective when the level starts up - so let's add some Function entities to our composite:
+3) You can now add entities to your composite to perform logic in-game:
+    - For this example, we want to show an objective when the level starts up - so let's add some Function entities to our composite:
         - `FunctionEntity checkpoint = composite.AddFunction(FunctionType.Checkpoint);`
             - The `Checkpoint` Function entity will allow us to trigger other entities when it itself is triggered.
         - `FunctionEntity objective = composite.AddFunction(FunctionType.SetPrimaryObjective);`
             - The `SetPrimaryObjective` function will show an objective when triggered.
 
-5) With your entities added, you can now give them parameters to customise them:
+4) With your entities added, you can now give them parameters to customise them:
     - Continuing with the objective example, let's add parameters to our `Checkpoint` Function entity:
         - `checkpoint.AddParameter("is_first_checkpoint", new cBool(true));`
             - The parameter `is_first_checkpoint` tells the game that our `Checkpoint` should be triggered when the level starts up.
@@ -36,17 +40,21 @@ CathodeLib makes it easy to develop custom scripts for Alien: Isolation in C#, b
         - `objective.AddParameter("additional_info", new cString("Hey, you should go and do something!"));`
             - Now, we give our objective a description, which players can view when they open the TAB menu.
 
-6) Add links between the entities:
+5) Add links between the entities:
     - Entities can be linked via their parameters, just like how nodes are linked within Blueprint in Unreal Engine. This allows entities to share data, or simply just trigger eachother when events occur. For our example here, we'll trigger our objective when our `Checkpoint` has loaded.
         - `checkpoint.AddParameterLink("finished_loading", objective, "trigger");`
             - `finished_loading` is the parameter our `Checkpoint` entity activates when it has loaded, and `trigger` is the parameter on our `SetPrimaryObjective` entity which causes it to activate, setting our objective and displaying the popup in-game.
 
-7) Save your Commands file:
+6) Save your Commands file:
     - `commands.Save();`
 
-That's it! If you copy your Commands file into a level's "WORLD" folder, you should now have your objective popup when the level loads. 
+Our code is complete! Run your application and a "COMMANDS.PAK" file should be generated in its working directory.
 
-### Lets see our script in its entirety:
+To run our commands and contained script, copy the generated PAK file into an Alien: Isolation level's "WORLD" folder (I'm gonna use `BSP_TORRENS`) and launch the game to that level - you can do this easily by using [OpenCAGE](https://github.com/MattFiler/OpenCAGE)'s "[Launch Game](https://github.com/MattFiler/OpenCAGE/wiki/Launch-Game)" functionality. You should see your objective pop up when the level loads!
+
+<img src="https://i.imgur.com/zPLjcRa.jpg">
+
+### Full code:
 
 ```csharp
 //Create our Commands file to contain our scripts
@@ -80,11 +88,48 @@ checkpoint.AddParameterLink("finished_loading", objective, "trigger");
 commands.Save();
 ```
 
----
+## Modifying existing scripts
+
+Starting from scratch is cool, but why not utilise existing scripts, written by the game's developers?
+
+CathodeLib supports loading existing commands files, so instead of creating our own, lets open an existing one and add our own script to it!
+
+1) Load the commands file:
+    - `Commands commands = new Commands("Alien Isolation/DATA/ENV/PRODUCTION/ENG_ALIEN_NEST/WORLD/COMMANDS.PAK");`
+        - Just like before, we create our `Commands` object, however this time we're loading from `ENG_ALIEN_NEST`.
+
+2) Get the root composite (the composite the game runs when the level first loads) and clear all function entities from it:
+    - `Composite composite = commands.EntryPoints[0];`
+    - `composite.functions.Clear();`
+
+3) Because we're loading a commands file with existing Composites, we can take advantage of that, and instance them:
+    - For this example, lets spawn a player, using the pre-made composite which provides that functionality:
+        - `FunctionEntity checkpoint = composite.AddFunction(FunctionType.Checkpoint);`
+            - Just like before, we'll use the `Checkpoint` function to trigger our logic on level load.
+        - `FunctionEntity playerSpawn = composite.AddFunction("ARCHETYPES\\SCRIPT\\MISSION\\SPAWNPOSITIONSELECT");`
+            - Now, we instance the pre-defined `SPAWNPOSITIONSELECT` script which is already in the commands file, to use as a function.
+
+4) Just like before, lets add parameters to our `Checkpoint` function so it knows to execute on load:
+    - `checkpoint.AddParameter("is_first_checkpoint", new cBool(true));`
+    - `checkpoint.AddParameter("section", new cString("Entry"));`
+
+5) Now, lets add a link to trigger our player spawner composite instance when the checkpoint is called:
+    - `checkpoint.AddParameterLink("finished_loading", playerSpawn, "SpawnPlayer");`
+
+6) Save your Commands file:
+    - `commands.Save();`
+
+Now, run your application again and your `ENG_ALIEN_NEST` commands file should be updated. 
+
+Launch the level, just like you did before, and see the player spawn! You should have no weapons and no environment. You may still have some models floating around, as levels are populated by a mixture of commands scripts and "mover" data, the latter we'll get on to in another tutorial. You should also still have collision, as collision for the level is baked to a Havok collision file. You can instance your own `CollisionBarrier` function entities to add custom colliders.
+
+You can now continue on to build up more advanced scripts, for example - spawning objects and moving them around, spawning particle systems, and giving weapons/items to the player. Have fun!
+
+## Further reading & useful tips
 
 If you'd like to understand more about the basics of the Cathode scripting system, check out [this Wiki page](https://github.com/OpenCAGE/CathodeLib/wiki/Cathode-scripting-overview)!
 
-For easy testing going forward, you can use [OpenCAGE](https://github.com/MattFiler/OpenCAGE)'s "[Launch Game](https://github.com/MattFiler/OpenCAGE/wiki/Launch-Game)" functionality, which allows you to load directly into a level, with support for custom levels outside of the ones that ship with the game.
+As mentioned above, for easy testing going forward, you can use [OpenCAGE](https://github.com/MattFiler/OpenCAGE)'s "[Launch Game](https://github.com/MattFiler/OpenCAGE/wiki/Launch-Game)" functionality, which allows you to load directly into a level, with support for custom levels outside of the ones that ship with the game.
 
 You can also check out the [OpenCAGE Wiki](https://github.com/MattFiler/OpenCAGE/wiki/Cathode-Nodes) to view a list of entities and their parameters. Or an alternative WIP list [here](https://myfiles.mattfiler.co.uk/all_nodes_with_params.html). `EntityMethodInterface` (which is the base class for all entities) is documented [here](https://myfiles.mattfiler.co.uk/all_nodes_with_params3.html), which provides a more complete parameter list.
 
