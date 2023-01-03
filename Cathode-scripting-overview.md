@@ -2,7 +2,7 @@ The Cathode Scripting system in Alien: Isolation is super cool, so lets break it
 
 - The "COMMANDS.PAK" file holds all scripts for a level in the game, which in CathodeLib can load into (or create via) a `Commands` class.
 - Scripts within `Commands` are objects called `Composite`s. These contain `Entity` types which perform our logic.
-- If you're familiar with Blueprint in Unreal Engine, the structure of `Composite`s should seem familiar, as they are close to Blueprints.
+- If you're familiar with Blueprint in Unreal Engine, the structure of `Composite`s should seem familiar.
 - There are four types of `Entity` which a `Composite` can hold:
     - `FunctionEntity`
         - This executes a function. The function can either be hardcoded (which you can pick via the `FunctionType` enum when creating), or another composite within the Commands object (which you can reference). 
