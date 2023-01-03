@@ -87,3 +87,7 @@ If you'd like to understand more about the basics of the Cathode scripting syste
 For easy testing going forward, you can use [OpenCAGE](https://github.com/MattFiler/OpenCAGE)'s "[Launch Game](https://github.com/MattFiler/OpenCAGE/wiki/Launch-Game)" functionality, which allows you to load directly into a level, with support for custom levels outside of the ones that ship with the game.
 
 You can also check out the [OpenCAGE Wiki](https://github.com/MattFiler/OpenCAGE/wiki/Cathode-Nodes) to view a list of entities and their parameters. Or an alternative WIP list [here](https://myfiles.mattfiler.co.uk/all_nodes_with_params.html). `EntityMethodInterface` (which is the base class for all entities) is documented [here](https://myfiles.mattfiler.co.uk/all_nodes_with_params3.html), which provides a more complete parameter list.
+
+Entities can optionally be created with all their known parameters (not including inherited parameters from interfaces, listed in the above links). Be aware though, these default parameters and values are not all tested, and may cause issues at runtime.
+
+As the game is built in release mode, debugging is limited, and as such any incorrect configurations in your scripts will likely hard-crash the game. Be patient!
