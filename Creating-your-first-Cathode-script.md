@@ -50,7 +50,7 @@ Lets write some code! In this example, we'll create a brand new commands file, a
 
 Our code is complete! Run your application and a "COMMANDS.PAK" file should be generated in its working directory.
 
-To run our commands and contained script, copy the generated PAK file into an Alien: Isolation level's "WORLD" folder (I'm gonna use `BSP_TORRENS`) and launch the game to that level - you can do this easily by using [OpenCAGE](https://github.com/MattFiler/OpenCAGE)'s "[Launch Game](https://github.com/MattFiler/OpenCAGE/wiki/Launch-Game)" functionality. You should see your objective pop up when the level loads!
+To run our commands in-game, copy the generated PAK file into an Alien: Isolation level's "WORLD" folder (I'm gonna use `BSP_TORRENS`) and launch the game to that level - you can do this easily by using [OpenCAGE](https://github.com/MattFiler/OpenCAGE)'s "[Launch Game](https://github.com/MattFiler/OpenCAGE/wiki/Launch-Game)" functionality. You should see your objective pop up when the level loads!
 
 <img src="https://i.imgur.com/zPLjcRa.jpg">
 
