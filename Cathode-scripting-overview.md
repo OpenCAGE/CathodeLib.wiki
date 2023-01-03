@@ -13,7 +13,7 @@ The Cathode Scripting system in Alien: Isolation is super cool, so lets break it
     - `OverrideEntity`
         - This can override parameters in instances of `Composite` reference `FunctionEntity` objects. For example, say you have a `Composite` that places a model with an interactable button, but you want to change the interactable's text in this instance - you could use an override to do this.
 - All `Entity` types can contain `Parameter`s, which supply them data. You instance data within a `Parameter` by giving it a `ParameterData` object, which can be either:
-    - `cTransform` (a position (Z is up), and euler rotation)
+    - `cTransform` (a position and euler rotation)
     - `cInteger` (an integer)
     - `cString` (a string)
     - `cBool` (a boolean)
