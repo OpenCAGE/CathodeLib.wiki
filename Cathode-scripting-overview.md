@@ -1,6 +1,6 @@
 The Cathode Scripting system in Alien: Isolation is super cool, so lets break it down...
 
-- The "COMMANDS.PAK" file holds all scripts for a level in the game, which in CathodeLib can load into (or create via) a `Commands` class.
+- The "COMMANDS.PAK" file holds all scripts for a level in the game, which in CathodeLib can load into (or be created via) a `Commands` class.
 - Scripts within `Commands` are objects called `Composite`s. These contain `Entity` types which perform our logic.
 - If you're familiar with Blueprint in Unreal Engine, the structure of `Composite`s should seem familiar.
 - There are four types of `Entity` which a `Composite` can hold:
@@ -13,7 +13,7 @@ The Cathode Scripting system in Alien: Isolation is super cool, so lets break it
     - `OverrideEntity`
         - This can override parameters in instances of `Composite` reference `FunctionEntity` objects. For example, say you have a `Composite` that places a model with an interactable button, but you want to change the interactable's text in this instance - you could use an override to do this.
 - All `Entity` types can contain `Parameter`s, which supply them data. You instance data within a `Parameter` by giving it a `ParameterData` object, which can be either:
-    - `cTransform` (a position (Y is up), and euler rotation)
+    - `cTransform` (a position (Z is up), and euler rotation)
     - `cInteger` (an integer)
     - `cString` (a string)
     - `cBool` (a boolean)
