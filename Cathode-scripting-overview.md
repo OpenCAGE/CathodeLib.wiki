@@ -20,8 +20,9 @@ The Cathode Scripting system in Alien: Isolation is super cool, so lets break it
     - `cFloat` (a float)
     - `cEnum` (an enum, with an index value)
     - `cVector3` (a vector with X,Y,Z components - sometimes used for colour values)
-    - `cResource` (a list of references to resources in the level, such as a renderable instance)
+    - `cResource` (a list of references to resources in the level)
     - `cSpline` (a spline, containing a list of cTransform objects for points along the spline)
 - `Entity` objects can be linked, either to pass data between eachother, or to trigger events. For example, all `Entity` objects have a `trigger` parameter, which can be linked to in order to trigger them.
+- `Entity` objects can also reference resources within the game's level (via a `resource` parameter which uses `cResource` type, or via a direct reference to the `Entity` itself), such as `RENDERABLE_INSTANCE` types, which reference an index in the level's `RenderableElementsDatabase` (which can also be loaded using CathodeLib).
 
 If you'd like to put all of this into action, check out "[Creating your first Cathode script](https://github.com/OpenCAGE/CathodeLib/wiki/Creating-your-first-Cathode-script)" to create an objective popup on level load!
