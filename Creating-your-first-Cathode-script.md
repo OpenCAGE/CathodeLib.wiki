@@ -98,15 +98,15 @@ CathodeLib supports loading existing commands files, so instead of creating our 
     - `Commands commands = new Commands("Alien Isolation/DATA/ENV/PRODUCTION/ENG_ALIEN_NEST/WORLD/COMMANDS.PAK");`
         - Just like before, we create our `Commands` object, however this time we're loading from `ENG_ALIEN_NEST`.
 
-2) Get the root composite (the composite the game runs when the level first loads) and clear all function entities from it:
-    - `Composite composite = commands.EntryPoints[0];`
-    - `composite.functions.Clear();`
+2) We'll make a new composite again to write our script in, but we could just as easily edit an existing composite:
+    - `Composite composite = commands.AddComposite("My Cool Script", true);`
+        - Just like before, we specify `true` on the second parameter to set this composite as the one that runs when the level first starts up. This is especially important in this example, as we'll want to override the composite that is already set to run on startup. It didn't matter so much before when there were no others in the commands file.
 
 3) Because we're loading a commands file with existing Composites, we can take advantage of that, and instance them:
     - For this example, lets spawn a player, using the pre-made composite which provides that functionality:
         - `FunctionEntity checkpoint = composite.AddFunction(FunctionType.Checkpoint);`
             - Just like before, we'll use the `Checkpoint` function to trigger our logic on level load.
-        - `FunctionEntity playerSpawn = composite.AddFunction("ARCHETYPES\\SCRIPT\\MISSION\\SPAWNPOSITIONSELECT");`
+        - `FunctionEntity playerSpawn = composite.AddFunction(commands.GetComposite("ARCHETYPES\\SCRIPT\\MISSION\\SPAWNPOSITIONSELECT"));`
             - Now, we instance the pre-defined `SPAWNPOSITIONSELECT` script which is already in the commands file, to use as a function.
 
 4) Just like before, lets add parameters to our `Checkpoint` function so it knows to execute on load:
