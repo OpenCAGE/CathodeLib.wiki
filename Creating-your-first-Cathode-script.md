@@ -123,6 +123,34 @@ Now, run your application again and your `ENG_ALIEN_NEST` commands file should b
 
 Launch the level, just like you did before, and see the player spawn! You should have no weapons and no environment. You may still have some models floating around, as levels are populated by a mixture of commands scripts and "mover" data, the latter we'll get on to in another tutorial. You should also still have collision, as collision for the level is baked to a Havok collision file. You can instance your own `CollisionBarrier` function entities to add custom colliders.
 
+### Full code:
+
+```csharp
+//This time, we load an existing Commands file, from the game's ENG_ALIEN_NEST level
+Commands commands = new Commands("Alien Isolation/DATA/ENV/PRODUCTION/ENG_ALIEN_NEST/WORLD/COMMANDS.PAK");
+
+//Create our new composite and set it as the one that loads first in the level's Commands
+Composite composite = commands.AddComposite("My Cool Script", true);
+
+//Create our checkpoint just like last time to act on the level entry, and apply its parameters
+FunctionEntity checkpoint = composite.AddFunction(FunctionType.Checkpoint);
+checkpoint.AddParameter("is_first_checkpoint", new cBool(true));
+checkpoint.AddParameter("section", new cString("Entry"));
+
+//Since we loaded in our Commands file, we can grab composites that already exist within it 
+Composite spawnPositionSelect = commands.GetComposite("ARCHETYPES\\SCRIPT\\MISSION\\SPAWNPOSITIONSELECT");
+
+//We can then create function entities that instance these composites to execute their functionality
+FunctionEntity playerSpawn = composite.AddFunction(spawnPositionSelect);
+
+//This particular composite implements a public variable called SpawnPlayer which spawns the player
+//Lets link to that public variable off of our checkpoint when it finishes loading
+checkpoint.AddParameterLink("finished_loading", playerSpawn, "SpawnPlayer");
+
+//Save the Commands out back to ENG_ALIEN_NEST
+commands.Save();
+```
+
 You can now continue on to build up more advanced scripts, for example - spawning objects and moving them around, spawning particle systems, and giving weapons/items to the player. Have fun!
 
 ## Further reading & useful tips
