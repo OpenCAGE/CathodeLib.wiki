@@ -157,10 +157,10 @@ You can now continue on to build up more advanced scripts, for example - spawnin
 
 If you'd like to understand more about the basics of the Cathode scripting system, check out [this Wiki page](https://github.com/OpenCAGE/CathodeLib/wiki/Cathode-scripting-overview)!
 
-As mentioned above, for easy testing going forward, you can use [OpenCAGE](https://github.com/MattFiler/OpenCAGE)'s "[Launch Game](https://github.com/MattFiler/OpenCAGE/wiki/Launch-Game)" functionality, which allows you to load directly into a level, with support for custom levels outside of the ones that ship with the game.
+As mentioned above, for easy testing going forward, you can use [OpenCAGE](https://github.com/MattFiler/OpenCAGE)'s "[Launch Game](https://github.com/MattFiler/OpenCAGE/wiki/Launch-Game)" functionality, which allows you to load directly into a level, with support for custom levels outside of the ones that ship with the game. This also optionally supports "hot reloading", which allows you to press the "INSERT" key at runtime to reload a level - super useful for testing script changes without restarting the game!
 
 You can also check out the [OpenCAGE Wiki](https://github.com/MattFiler/OpenCAGE/wiki/Cathode-Nodes) to view a list of entities and their parameters. Or an alternative WIP list [here](https://myfiles.mattfiler.co.uk/all_nodes_with_params.html). `EntityMethodInterface` (which is the base class for all entities) is documented [here](https://myfiles.mattfiler.co.uk/all_nodes_with_params3.html), which provides a more complete parameter list.
 
-Entities can optionally be created with all their known parameters (not including inherited parameters from interfaces, listed in the above links). Be aware though, these default parameters and values are not all tested, and may cause issues at runtime.
+Entities can optionally be created with all their known parameters (not including inherited parameters from interfaces, listed in the above links). Be aware though, this will add ALL parameter defaults (including link placeholders) which may not be ideal. You may want to remove parameters with `ParameterVariant` values that do not match `ParameterVariant.PARAMETER` after creation (when using the autopopulate option) to avoid inadvertently triggering events.
 
-As the game is built in release mode, debugging is limited, and as such any incorrect configurations in your scripts will likely hard-crash the game. Be patient!
+As the game is built in release mode, debugging is limited, and as such any incorrect configurations in your scripts may, on occasion, hard-crash the game. Be patient!
