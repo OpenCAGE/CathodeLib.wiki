@@ -9,9 +9,9 @@ The Cathode Scripting system in Alien: Isolation is super cool, so lets break it
     - `VariableEntity`
         - This acts as an instance of a variable, and can be accessed outside of the `Composite` as a parameter when its instanced as a `FunctionEntity`. 
     - `ProxyEntity`
-        - This acts as a proxy to an `Entity` in another `Composite`. It's useful if you're scripting based on events that occur from nodes in other `Composite` script instances.
-    - `OverrideEntity`
-        - This can override parameters in instances of `Composite` reference `FunctionEntity` objects. For example, say you have a `Composite` that places a model with an interactable button, but you want to change the interactable's text in this instance - you could use an override to do this.
+        - This acts as a proxy of an `Entity` in another `Composite` instance from the level root. It's useful if you're scripting based on events that occur in other `Composite` script instances within the wider context of the level.
+    - `AliasEntity`
+        - This acts as a reference to an `Entity` within a child of the current `Composite`. It can be used to override parameters within instanced composites, which can be useful to do things like change material properties or hide submeshes of reused models without creating a whole new `Composite`.
 - All `Entity` types can contain `Parameter`s, which supply them data. You instance data within a `Parameter` by giving it a `ParameterData` object, which can be either:
     - `cTransform` (a position and euler rotation)
     - `cInteger` (an integer)
