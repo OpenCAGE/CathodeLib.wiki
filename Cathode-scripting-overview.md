@@ -5,7 +5,7 @@ The Cathode Scripting system in Alien: Isolation is super cool, so lets break it
 - If you're familiar with Blueprint in Unreal Engine, the structure of `Composite`s should seem familiar.
 - There are four types of `Entity` which a `Composite` can hold:
     - `FunctionEntity`
-        - This executes a function. The function can either be hardcoded (which you can pick via the `FunctionType` enum when creating), or another composite within the `Commands` object (which you can reference). 
+        - This executes a function. The function can either be hardcoded (which you can pick via the `FunctionType` enum when creating), or another `Composite` within the `Commands` object (which you can reference). 
     - `VariableEntity`
         - This acts as an instance of a variable, and can be accessed outside of the `Composite` as a parameter when its instanced as a `FunctionEntity`. 
     - `ProxyEntity`
