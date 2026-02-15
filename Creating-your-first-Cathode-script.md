@@ -10,13 +10,13 @@ Setting up a project with CathodeLib is simple:
 
 ## Making your first script
 
-Lets write some code! In this example, we'll create a brand new commands file, and a script within it to show an objective when our level has loaded.
+Lets write some code! In this example, we'll load the BSP_TORRENS level and update it so that it shows an objective when it has loaded.
 
-1) Create your Commands file:
-    - `Commands commands = new Commands("COMMANDS.PAK");`
+1) Load the level (first parameter is the path to your Alien install, second is the level name):
+    - `Level level = Utilities.LoadLevel("C://Program Files (x86)/Steam/steamapps/common/Alien Isolation", "Production/BSP_TORRENS");`
 
-2) Create your first script (called a Composite):
-    - `Composite composite = commands.AddComposite("My Cool Script", true);`
+2) Create your script (called a Composite):
+    - `Composite composite = level.Commands.AddComposite("My Cool Script", true);`
         - The first parameter names the script "My Cool Script".
         - The second parameter sets this script as the one we'll run first when we load our level (the root).
 
@@ -45,23 +45,23 @@ Lets write some code! In this example, we'll create a brand new commands file, a
         - `checkpoint.AddParameterLink("finished_loading", objective, "trigger");`
             - `finished_loading` is the parameter our `Checkpoint` entity activates when it has loaded, and `trigger` is the parameter on our `SetPrimaryObjective` entity which causes it to activate, setting our objective and displaying the popup in-game.
 
-6) Save your Commands file:
-    - `commands.Save();`
+6) Save the level:
+    - `level.Save();`
 
-Our code is complete! Run your application and a "COMMANDS.PAK" file should be generated in its working directory.
-
-To run our commands in-game, copy the generated PAK file into an Alien: Isolation level's "WORLD" folder (I'm gonna use `BSP_TORRENS`) and launch the game to that level - you can do this easily by using [OpenCAGE](https://github.com/MattFiler/OpenCAGE)'s "[Launch Game](https://github.com/MattFiler/OpenCAGE/wiki/Launch-Game)" functionality. You should see your objective pop up when the level loads!
+Now when you launch the level it will load in to "My Cool Script" and show the objective. You can test this out easily by using [OpenCAGE](https://github.com/MattFiler/OpenCAGE)'s "[Launch Game](https://github.com/MattFiler/OpenCAGE/wiki/Launch-Game)" functionality to launch directly to the map. 
 
 <img src="https://i.imgur.com/zPLjcRa.jpg">
+
+Note now that the whole world is black, that's because the new script we added is simply showing the objective. If you want to add this objective into regular gameplay, you can use the existing root (the composite of which is `level.Commands.EntryPoints[0]`) which will maintain the existing logic. Our script doesn't spawn any geometry or the player.
 
 ### Full code:
 
 ```csharp
-//Create our Commands file to contain our scripts
-Commands commands = new Commands("COMMANDS.PAK");
+//Load the level
+Level level = Utilities.LoadLevel("C://Program Files (x86)/Steam/steamapps/common/Alien Isolation", "Production/BSP_TORRENS");
 
 //Create our first script (a "Composite") and give it a name
-Composite composite = commands.AddComposite("My Cool Script", true);
+Composite composite = level.Commands.AddComposite("My Cool Script", true);
 
 //Add a "Checkpoint" function to our script
 FunctionEntity checkpoint = composite.AddFunction(FunctionType.Checkpoint);
@@ -84,8 +84,8 @@ objective.AddParameter("additional_info", new cString("Hey, you should go and do
 //Trigger our objective when our checkpoint has finished loading
 checkpoint.AddParameterLink("finished_loading", objective, "trigger");
 
-//Save the Commands file
-commands.Save();
+//Save the level
+level.Save();
 ```
 
 ## Modifying existing scripts
@@ -95,18 +95,18 @@ Starting from scratch is cool, but why not utilise existing scripts, written by 
 CathodeLib supports loading existing commands files, so instead of creating our own, lets open an existing one and add our own script to it!
 
 1) Load the commands file:
-    - `Commands commands = new Commands("Alien Isolation/DATA/ENV/PRODUCTION/ENG_ALIEN_NEST/WORLD/COMMANDS.PAK");`
-        - Just like before, we create our `Commands` object, however this time we're loading from `ENG_ALIEN_NEST`.
+    - `Level level = Utilities.LoadLevel("C://Program Files (x86)/Steam/steamapps/common/Alien Isolation", "Production/ENG_ALIEN_NEST");`
+        - Just like before, we load our level, however this time we're loading `ENG_ALIEN_NEST`.
 
 2) We'll make a new composite again to write our script in, but we could just as easily edit an existing composite:
-    - `Composite composite = commands.AddComposite("My Cool Script", true);`
+    - `Composite composite = level.Commands.AddComposite("My Cool Script", true);`
         - Just like before, we specify `true` on the second parameter to set this composite as the one that runs when the level first starts up. This is especially important in this example, as we'll want to override the composite that is already set to run on startup. It didn't matter so much before when there were no others in the commands file.
 
 3) Because we're loading a commands file with existing Composites, we can take advantage of that, and instance them:
     - For this example, lets spawn a player, using the pre-made composite which provides that functionality:
         - `FunctionEntity checkpoint = composite.AddFunction(FunctionType.Checkpoint);`
             - Just like before, we'll use the `Checkpoint` function to trigger our logic on level load.
-        - `FunctionEntity playerSpawn = composite.AddFunction(commands.GetComposite("ARCHETYPES\\SCRIPT\\MISSION\\SPAWNPOSITIONSELECT"));`
+        - `FunctionEntity playerSpawn = composite.AddFunction(level.Commands.GetComposite("ARCHETYPES\\SCRIPT\\MISSION\\SPAWNPOSITIONSELECT"));`
             - Now, we instance the pre-defined `SPAWNPOSITIONSELECT` script which is already in the commands file, to use as a function.
 
 4) Just like before, lets add parameters to our `Checkpoint` function so it knows to execute on load:
@@ -116,21 +116,21 @@ CathodeLib supports loading existing commands files, so instead of creating our 
 5) Now, lets add a link to trigger our player spawner composite instance when the checkpoint is called:
     - `checkpoint.AddParameterLink("finished_loading", playerSpawn, "SpawnPlayer");`
 
-6) Save your Commands file:
-    - `commands.Save();`
+6) Save your level:
+    - `level.Save();`
 
-Now, run your application again and your `ENG_ALIEN_NEST` commands file should be updated. 
+Now, run your application again and your `ENG_ALIEN_NEST` level should be updated. 
 
 Launch the level, just like you did before, and see the player spawn! You should have no weapons and no environment. You may still have some models floating around, as levels are populated by a mixture of commands scripts and "mover" data, the latter we'll get on to in another tutorial. You should also still have collision, as collision for the level is baked to a Havok collision file. You can instance your own `CollisionBarrier` function entities to add custom colliders.
 
 ### Full code:
 
 ```csharp
-//This time, we load an existing Commands file, from the game's ENG_ALIEN_NEST level
-Commands commands = new Commands("Alien Isolation/DATA/ENV/PRODUCTION/ENG_ALIEN_NEST/WORLD/COMMANDS.PAK");
+//This time, we load ENG_ALIEN_NEST
+Level level = Utilities.LoadLevel("C://Program Files (x86)/Steam/steamapps/common/Alien Isolation", "Production/ENG_ALIEN_NEST");
 
 //Create our new composite and set it as the one that loads first in the level's Commands
-Composite composite = commands.AddComposite("My Cool Script", true);
+Composite composite = level.Commands.AddComposite("My Cool Script", true);
 
 //Create our checkpoint just like last time to act on the level entry, and apply its parameters
 FunctionEntity checkpoint = composite.AddFunction(FunctionType.Checkpoint);
@@ -138,7 +138,7 @@ checkpoint.AddParameter("is_first_checkpoint", new cBool(true));
 checkpoint.AddParameter("section", new cString("Entry"));
 
 //Since we loaded in our Commands file, we can grab composites that already exist within it 
-Composite spawnPositionSelect = commands.GetComposite("ARCHETYPES\\SCRIPT\\MISSION\\SPAWNPOSITIONSELECT");
+Composite spawnPositionSelect = level.Commands.GetComposite("ARCHETYPES\\SCRIPT\\MISSION\\SPAWNPOSITIONSELECT");
 
 //We can then create function entities that instance these composites to execute their functionality
 FunctionEntity playerSpawn = composite.AddFunction(spawnPositionSelect);
@@ -147,8 +147,8 @@ FunctionEntity playerSpawn = composite.AddFunction(spawnPositionSelect);
 //Lets link to that public variable off of our checkpoint when it finishes loading
 checkpoint.AddParameterLink("finished_loading", playerSpawn, "SpawnPlayer");
 
-//Save the Commands out back to ENG_ALIEN_NEST
-commands.Save();
+//Save the level
+level.Save();
 ```
 
 You can now continue on to build up more advanced scripts, for example - spawning objects and moving them around, spawning particle systems, and giving weapons/items to the player. Have fun!
